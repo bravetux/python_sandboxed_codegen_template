@@ -1,0 +1,58 @@
+package_name:
+    type: str
+    placeholder: my-codegen-agent
+    help: Name of the Python package.
+
+project_slug:
+    type: str
+    default: "{{ package_name.lower().replace(' ', '_').replace('_','-') }}"
+    when: false
+
+project_slug_underscore:
+    type: str
+    default: "{{ project_slug.replace('-','_') }}"
+    when: false
+
+project_description:
+    type: str
+    help: Description of the project.
+    default: "An LLM agent that writes Python code and runs it in a remote sandbox."
+
+github_username:
+    type: str
+    help: GitHub username or organization name.
+
+framework_name:
+    type: str
+    default: "Sandboxed CodeGen"
+    when: false
+
+sandbox_provider:
+    type: str
+    help: Remote sandbox provider for code execution.
+    choices:
+        - e2b
+        - modal
+    default: e2b
+
+llm_provider:
+    type: str
+    help: LLM provider that drives the agent.
+    choices:
+        - anthropic
+        - openai
+    default: anthropic
+
+_subdirectory: python-template
+_templates_suffix: ""
+
+_message_after_copy: |
+    Project "{{ project_slug }}" created with sandbox_provider={{ sandbox_provider }}.
+
+    Next steps:
+        cd {{ project_slug }}
+        cp .env.example .env       # add LLM + sandbox API keys
+        make install
+        make run task="Plot the first 100 prime numbers and save to primes.png"
+
+_min_copier_version: "9.0.0"
